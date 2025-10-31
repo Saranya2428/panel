@@ -11,6 +11,14 @@
     <header>Sliding Panel</header>
     <section>
         <div class="products" id="productlist"></div>
+        <div class="overlay" id="overlay">
+            <div class="panel">
+                <button onclick="closePanel()">X</button>
+                <h2 id="prodname"></h2>
+                <p id="proddesc"></p>
+                <h3 id="prodprice"></h3>
+            </div>
+        </div>
     </section>
     <footer>Copyright @ 2025. All rights reserved.</footer>
 </body>
@@ -81,13 +89,24 @@
     function loadProducts(){
         productlist.innerHTML = "";
         for(i=0;i<10;i++){
-            productlist.innerHTML += `<div>
+            productlist.innerHTML += `<div onclick="showPanel(${i})"> 
                                         <h3>${products[i].name}</h3>
                                         <p>${products[i].shortDesc}</p>
                                         <span>Read more..</span>
                                       </div>
                                      `;
         }
+    }
+
+    function showPanel(index){
+        prodname.innerHTML = products[index].name;
+        proddesc.innerHTML = products[index].desc;
+        prodprice.innerHTML = "Price: $" + products[index].price;
+        overlay.classList.add("show");
+    }
+
+    function closePanel(){
+        overlay.classList.remove("show");
     }
 </script>
 </html>

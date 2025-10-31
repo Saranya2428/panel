@@ -50,3 +50,32 @@ section .products div span{
 section .products div p{
     color: gray;
 }
+section .overlay{
+    width: 100%;
+    height: calc(100% - 80px);
+    background: rgb(0, 0, 0, 0.3);
+    position: fixed;
+    top: 50px;
+    display: none;
+}
+section .overlay.show{
+    display: flex;
+    justify-content: flex-end;
+}
+section .overlay .panel{
+    width: 300px;
+    height: calc(100% - 20px);
+    background: white;
+    padding: 10px;
+    animation: slidein 0.5s ease;
+}
+section .overlay .panel button{
+    border: none;
+    background: none;
+    cursor: pointer;
+    float: right;
+}
+@keyframes slidein {
+    from{transform: translateX(100%);}
+    to{transform: translateX(0);}
+}
